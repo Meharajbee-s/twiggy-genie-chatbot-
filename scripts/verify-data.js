@@ -1,0 +1,22 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const base = path.join(__dirname, "../data");
+const read = name => JSON.parse(fs.readFileSync(path.join(base, name), "utf8"));
+const restaurants = read("restaurants.json");
+const dishes = read("dishes.json");
+const intents = read("intents.json");
+const users = read("users.json");
+const orders = read("orders.json");
+
+assert.strictEqual(restaurants.length, 120, "Expected all 120 seed restaurants.");
+assert.strictEqual(dishes.length, 3000, "Expected all 3,000 seed dishes.");
+assert.strictEqual(intents.length, 40, "Expected all 40 evaluation intents.");
+assert.strictEqual(new Set(restaurants.map(x => x.id)).size, restaurants.length, "Restaurant IDs must be unique.");
+assert.strictEqual(new Set(dishes.map(x => x.id)).size, dishes.length, "Dish IDs must be unique.");
+assert(Array.isArray(users), "User store must be an array.");
+assert(Array.isArray(orders), "Order store must be an array.");
+assert(dishes.every(d => restaurants.some(r => r.id === d.restaurant_id)), "Every dish must reference an existing restaurant.");
+assert(dishes.every(d => Number(d.price) >= 0 && Number(d.rating) >= 0 && Number(d.rating) <= 5), "Dish price/rating values must be valid.");
+console.log("Twiggy Genie data verification passed.");
+console.log(`Preserved ${restaurants.length} restaurants, ${dishes.length} dishes and ${intents.length} evaluation intents.`);

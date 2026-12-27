@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twiggy Genie | Your Food Assistant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fffaf3;
+  color: #29251f;
+  min-height: 100vh;
+}
+
+header {
+  background: #fff;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  color: #e87532;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.status {
+  color: #29965b;
+  font-size: 13px;
+}
+
+main {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.welcome h1 span {
+  color: #e87532;
+}
+
+.welcome p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.suggestions button {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 25px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.suggestions button:hover {
+  border-color: #e87532;
+  color: #e87532;
+}
+
+.chat-box {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  min-height: 300px;
+  padding: 20px;
+  box-shadow: 0 5px 25px #00000008;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.message {
+  padding: 14px 17px;
+  border-radius: 14px;
+  max-width: 85%;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #fff1e6;
+  align-self: flex-start;
+}
+
+.user {
+  background: #e87532;
+  color: white;
+  align-self: flex-end;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.input-area input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.input-area button {
+  background: #e87532;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.input-area button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+footer {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  padding: 25px;
+}
+
+@media(max-width: 600px) {
+  main {
+    margin: 20px auto;
+    padding: 12px;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+
+  .message {
+    max-width: 95%;
+  }
+}
+/* Twiggy Genie visual upgrade */
+
+body {
+  background: linear-gradient(135deg, #fff8ef, #fff0e5);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.logo {
+  letter-spacing: -0.5px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 55px auto;
+}
+
+.welcome h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.welcome p {
+  max-width: 600px;
+  margin: auto;
+  font-size: 16px;
+}
+
+.suggestions button {
+  transition: all .2s ease;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.suggestions button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #e8753220;
+}
+
+.chat-box {
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 12px 35px #8c542010;
+}
+
+.message {
+  border-radius: 18px;
+  padding: 15px 19px;
+  box-shadow: 0 2px 8px #00000008;
+}
+
+.bot {
+  border: 1px solid #ffe1cb;
+}
+
+.user {
+  border-radius: 18px 18px 4px 18px;
+}
+
+.input-area {
+  background: #fffaf6;
+  border-radius: 16px;
+  border-color: #f1dfd1;
+}
+
+.input-area button {
+  font-weight: bold;
+  transition: .2s;
+}
+
+.input-area button:hover {
+  background: #cf5d20;
+}
+.input-area:focus-within {
+  border-color: #e87532;
+  box-shadow: 0 0 0 3px #e8753220;
+}
+
+.input-area input:focus {
+  outline: none;
+}
+
+.input-area button {
+  min-width: 90px;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+footer {
+  margin-top: 35px;
+}
+/* Food recommendation cards */
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.dish-card {
+  background: white;
+  border: 1px solid #f3dfd0;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 12px #00000008;
+  transition: transform .2s ease;
+}
+
+.dish-card:hover {
+  transform: translateY(-4px);
+  border-color: #e87532;
+}
+
+.dish-card h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #33251d;
+}
+
+.dish-card p {
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.dish-card p:nth-child(2) {
+  color: #e87532;
+  font-weight: bold;
+}
+
+.dish-card p:nth-child(3) {
+  color: #d69a21;
+}
+/* Dish card improvements */
+
+.dish-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 145px;
+}
+
+.dish-card h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.dish-card .add-cart-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  background: #e87532;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dish-card .add-cart-btn:hover {
+  background: #cf5d20;
+}
+/* Shopping Cart */
+
+.cart-panel {
+  margin-top: 20px;
+  padding: 18px;
+  background: #fffaf3;
+  border: 1px solid #f3dfd0;
+  border-radius: 15px;
+}
+
+.cart-panel h2 {
+  color: #e87532;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-controls button {
+  border: none;
+  background: #e87532;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-total {
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+#placeOrderBtn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  background: #e87532;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#placeOrderBtn:hover {
+  background: #cf5d20;
+}
+/* Cart and order history polish */
+
+.cart-panel {
+  box-shadow: 0 5px 18px #8c542010;
+  margin-bottom: 18px;
+}
+
+.cart-item span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.cart-controls button {
+  min-width: 32px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#orderHistory p {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border: 1px solid #f3dfd0;
+  border-radius: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .cart-panel {
+    padding: 14px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .cart-total {
+    font-size: 17px;
+  }
+}
+/* Final responsive layout */
+
+@media (max-width: 600px) {
+  header {
+    padding: 14px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .status {
+    font-size: 11px;
+  }
+
+  main {
+    margin: 20px auto;
+    padding: 10px;
+  }
+
+  .chat-box {
+    padding: 14px;
+  }
+
+  .input-area {
+    gap: 5px;
+  }
+
+  .input-area input {
+    font-size: 14px;
+  }
+
+  .input-area button {
+    min-width: 75px;
+    padding: 11px;
+  }
+
+  .dish-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Personal Food Preferences */
+
+.preferences {
+  background: white;
+  border: 1px solid #f3dfd0;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 5px 18px #8c542010;
+}
+
+.preferences h2 {
+  color: #e87532;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.preferences > label,
+.preferences > p {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.preferences select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #f1dfd1;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fffaf6;
+}
+
+#allergyBoxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#allergyBoxes label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff1e6;
+  padding: 9px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#allergyBoxes input {
+  accent-color: #e87532;
+}
+/* Professional top search bar */
+
+.input-area {
+  max-width: 900px;
+  width: calc(100% - 40px);
+  margin: 22px auto 0;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #eaded4;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #8c542015;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 14px;
+  font-size: 16px;
+  background: transparent;
+}
+
+.input-area button {
+  padding: 14px 25px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .input-area {
+    width: calc(100% - 24px);
+    margin-top: 15px;
+  }
+
+  .input-area input {
+    font-size: 14px;
+    padding: 12px 5px;
+  }
+
+  .input-area button {
+    padding: 12px 16px;
+  }
+}
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.pagination-controls button {
+  background: #e87532;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pagination-controls button:hover {
+  background: #cf5d20;
+}
+/* Numbered dish pagination */
+
+.pagination-controls .page-number {
+  min-width: 42px;
+  padding: 12px;
+  background: white;
+  color: #e87532;
+  border: 1px solid #e87532;
+}
+
+.pagination-controls .page-number:hover {
+  background: #fff1e6;
+}
+
+.pagination-controls .active-page {
+  background: #e87532;
+  color: white;
+  border: 1px solid #e87532;
+  cursor: default;
+  opacity: 1;
+}
+
+.pagination-controls button:disabled {
+  opacity: 1;
+}
+
+/* Account and profile */
+.account-panel{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px;margin-bottom:24px;box-shadow:0 4px 18px #00000008}
+.account-panel h2{font-size:20px;margin-bottom:12px;color:#29251f}
+.account-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.account-row input{flex:1;min-width:150px;padding:11px;border:1px solid #ddd;border-radius:9px;font-size:14px}
+.account-actions{display:flex;flex-wrap:wrap;gap:8px}
+.account-actions button,.profile-save{background:#e87532;color:white;border:0;border-radius:9px;padding:10px 15px;cursor:pointer}
+.account-actions button.secondary{background:#f2eee9;color:#443b33}
+.account-status{font-size:13px;color:#666;margin-top:8px;min-height:18px}
+.account-greeting{font-weight:bold;color:#29965b}
+.profile-save{margin-top:12px}
+@media(max-width:560px){.account-row{flex-direction:column}.account-row input{width:100%}}
+
+
+/* Twiggy Genie visual refresh — original brand styling */
+:root{--tg-ink:#24221f;--tg-muted:#77736d;--tg-orange:#f16b35;--tg-orange-dark:#d94f22;--tg-cream:#fff8f1;--tg-line:#f0e5da;--tg-green:#287b53}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff8f1 0,#fff 420px);color:var(--tg-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:15px max(5%,calc((100% - 1180px)/2));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid #f2e9e1;box-shadow:0 6px 24px #3b24100a}
+.logo{font-size:23px;font-weight:850;letter-spacing:-.8px;color:#29231f}
+.status{background:#eff8f1;color:#26744a;border:1px solid #d8eddf;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700}
+main{width:min(1160px,92%);margin:28px auto 70px;padding:0}
+.welcome{position:relative;overflow:hidden;text-align:left;min-height:260px;padding:54px clamp(24px,5vw,62px);border-radius:28px;background:radial-gradient(circle at 85% 15%,#ffbd83 0,transparent 26%),linear-gradient(115deg,#321d17 0%,#71341f 58%,#b9562d 100%);color:#fff;box-shadow:0 18px 42px #71341f24}
+.welcome:after{content:"🥘";position:absolute;right:7%;bottom:-26px;font-size:clamp(100px,17vw,190px);filter:drop-shadow(0 18px 15px #170b0840);transform:rotate(-12deg)}
+.welcome h1{position:relative;z-index:1;max-width:640px;margin:0 0 14px;font-size:clamp(34px,5vw,55px);line-height:1.06;letter-spacing:-2px}
+.welcome h1 span{color:#ffb37c}
+.welcome p{position:relative;z-index:1;max-width:530px;color:#f7e5d9;font-size:16px;line-height:1.7}
+.input-area{position:relative;z-index:2;width:min(900px,96%);margin:-26px auto 26px;padding:10px 12px 10px 20px;border:1px solid #f0e1d4;border-radius:18px;background:#fff;box-shadow:0 14px 35px #46291a18}
+.input-area input{min-width:0;color:#28231f}
+.input-area button,.account-actions button,.profile-save,.add-cart-btn{background:linear-gradient(135deg,#f47b43,#e95c2c);border:0;color:#fff;border-radius:12px;font-weight:750;box-shadow:0 5px 12px #e9683325;transition:transform .18s,filter .18s}
+.input-area button:hover,.account-actions button:hover,.profile-save:hover,.add-cart-btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.account-panel,.preferences,.chat-box,.cart-panel{border:1px solid var(--tg-line);border-radius:20px;background:#fff;box-shadow:0 10px 30px #3e28100b}
+.account-panel{padding:22px;margin:0 0 24px}
+.account-panel h2,.preferences h2,.cart-panel h2{font-size:19px;letter-spacing:-.3px;color:#342820}
+.account-row input,.preferences select,.delivery-label+textarea{border:1px solid #eadfd5;background:#fffdfa;border-radius:11px;outline:none}
+.account-row input:focus,.preferences select:focus,.delivery-label+textarea:focus,.input-area:focus-within{border-color:#f39a70;box-shadow:0 0 0 4px #f16b3514}
+.account-greeting{color:var(--tg-green)}
+.account-status{min-height:18px}
+.preferences{padding:22px;margin:22px 0}
+.preferences h2{color:#3a2c23}
+#allergyBoxes label{background:#fff4eb;border:1px solid #f4e3d6;color:#5b473a}
+#allergyBoxes input{accent-color:var(--tg-orange)}
+.suggestions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.suggestions button{border:1px solid #f0dfd1;border-radius:30px;padding:11px 16px;background:#fff;color:#614432;font-weight:650;box-shadow:0 4px 12px #43210b08;transition:all .18s}
+.suggestions button:hover{background:#fff1e6;border-color:#f3b18e;transform:translateY(-2px)}
+.chat-box{padding:clamp(15px,3vw,28px);margin-top:20px}
+.messages{display:flex;flex-direction:column;gap:15px;max-height:700px;overflow:auto;padding:3px}
+.message{max-width:min(90%,780px);padding:15px 17px;border-radius:18px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.bot{align-self:flex-start;background:#fff8f1;border:1px solid #f2e4d8;border-bottom-left-radius:5px;color:#43362d}
+.message.user{align-self:flex-end;background:#f16b35;color:#fff;border-bottom-right-radius:5px}
+.dish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:14px}
+.dish-card{padding:16px;border:1px solid #f0e2d7;border-radius:16px;background:#fff;box-shadow:0 7px 18px #3e24100a;transition:transform .2s,box-shadow .2s}
+.dish-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #3e241015}
+.dish-card h3{font-size:16px;color:#32251d;margin:0 0 10px}
+.dish-card p{font-size:13px;color:#71675f;margin:5px 0}
+.dish-card p:nth-of-type(1){font-weight:800;color:#d9572c;font-size:16px}
+.add-cart-btn{padding:10px 14px;cursor:pointer}
+.cart-panel{padding:22px;margin:18px 0}
+.cart-panel h2{margin-top:0}
+.delivery-label{display:block;font-size:13px;font-weight:750;color:#62564d;margin:12px 0 6px}
+.delivery-label+textarea{display:block;width:100%;padding:12px;font:inherit;resize:vertical;min-height:62px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #f2e9e1}
+.cart-controls button{border:1px solid #f0d9c9;background:#fff5ed;color:#a94b27;border-radius:8px;min-width:32px;padding:5px 9px}
+.cart-total{font-size:18px;font-weight:850;color:#30251f;padding-top:15px}
+#placeOrderBtn{width:100%;margin-top:15px;padding:14px}
+#orderHistory p{background:#fffaf6;border:1px solid #f0e4d9;border-radius:12px}
+.pagination-controls button{background:#f16b35;border-radius:10px}
+.pagination-controls .page-number{color:#d85a2b;border-color:#f1b08d}
+.pagination-controls .active-page{background:#e85e2d;color:#fff}
+footer{padding:25px;text-align:center;color:#8b8178;font-size:13px;border-top:1px solid #f0e7df;background:#fff}
+button:disabled{opacity:.65;cursor:not-allowed;transform:none}
+[hidden]{display:none!important}
+@media(max-width:680px){
+ header{padding:13px 4%}.logo{font-size:20px}.status{font-size:10px;padding:7px 10px}
+ main{width:94%;margin:18px auto 45px}
+ .welcome{min-height:230px;padding:36px 24px;border-radius:22px}
+ .welcome h1{font-size:37px;max-width:85%}.welcome p{font-size:14px;max-width:78%}
+ .welcome:after{right:-4%;bottom:-8px;font-size:105px;opacity:.85}
+ .input-area{width:100%;margin:-20px auto 22px;padding:7px 8px 7px 12px;gap:4px}
+ .input-area input{padding:12px 6px;font-size:14px}
+ .input-area button{padding:12px 14px;min-width:70px}
+ .account-panel,.preferences,.chat-box,.cart-panel{padding:16px;border-radius:17px}
+ .message{max-width:96%;padding:12px}
+ .dish-grid{grid-template-columns:1fr}
+ .suggestions button{font-size:12px;padding:10px 13px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍊 Twiggy Genie</div>
+  <div class="status">● Food assistant</div>
+</header>
+
+
+<main>
+
+
+  <section class="account-panel" aria-label="Account">
+    <h2>👤 Account &amp; Profile</h2>
+    <div id="accountSignedOut">
+      <p>Create an account or log in to save your food profile.</p>
+      <div class="account-row">
+        <input id="authName" type="text" placeholder="Your name (for sign up)" autocomplete="name">
+        <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+        <input id="authPassword" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">
+      </div>
+      <div class="account-actions">
+        <button type="button" id="registerBtn">Create Account</button>
+        <button type="button" class="secondary" id="loginBtn">Log In</button>
+      </div>
+    </div>
+    <div id="accountSignedIn" hidden>
+      <p class="account-greeting" id="accountGreeting"></p>
+      <div class="account-actions"><button type="button" class="secondary" id="logoutBtn">Log Out</button></div>
+    </div>
+    <p class="account-status" id="accountStatus" role="status"></p>
+  </section>
+
+  <section class="welcome">
+    <h1>Your cravings, <span>our magic!</span></h1>
+    <p>
+      Discover delicious dishes, explore restaurants
+      and find food that matches your preferences.
+    </p>
+  </section>
+  <form class="input-area" id="chatForm">
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Tell me what you want to eat..."
+        autocomplete="off"
+        required
+      >
+      <button id="sendButton" type="submit">Send ➤</button>
+    </form>
+  <!-- Personal Food Preferences -->
+  <section class="preferences">
+    <h2>🍽️ Your Food Preferences</h2>
+
+    <label for="diet">Choose your diet:</label>
+    <select id="diet">
+      <option value="">Any</option>
+      <option value="veg">Vegetarian</option>
+      <option value="nonveg">Non-Vegetarian</option>
+      <option value="jain">Jain</option>
+      <option value="eggetarian">Eggetarian</option>
+    </select>
+
+    <p>Select allergens to avoid:</p>
+
+    <div id="allergyBoxes">
+      <label><input type="checkbox" value="peanut"> Peanut</label>
+      <label><input type="checkbox" value="tree_nut"> Tree nuts</label>
+      <label><input type="checkbox" value="dairy"> Dairy</label>
+      <label><input type="checkbox" value="gluten"> Gluten</label>
+      <label><input type="checkbox" value="soy"> Soy</label>
+      <label><input type="checkbox" value="egg"> Egg</label>
+      <label><input type="checkbox" value="shellfish"> Shellfish</label>
+    </div>
+    <div class="account-row" style="margin-top:12px">
+      <input id="profileAddress" type="text" placeholder="Delivery address">
+      <input id="profileCity" type="text" placeholder="City">
+      <input id="profileBudget" type="number" min="1" placeholder="Default budget (₹)">
+    </div>
+    <button type="button" class="profile-save" id="saveProfileBtn">Save My Food Profile</button>
+  </section>
+
+  <div class="suggestions">
+    <button onclick="quickMessage('Find restaurants near me')">
+      📍 Find Restaurants
+    </button>
+
+    <button onclick="quickMessage('Show me popular Indian dishes')">
+      🍛 Popular Dishes
+    </button>
+
+    <button onclick="quickMessage('Find Jain food options')">
+      🥗 Jain Food
+    </button>
+
+    <button onclick="quickMessage('Suggest vegetarian food')">
+      🌱 Vegetarian
+    </button>
+  </div>
+
+  <section class="chat-box">
+
+    <div class="messages" id="messages">
+      <div class="message bot">
+        👋 Hello! Welcome to Twiggy Genie.
+
+        What would you like to eat today?
+        I can help you discover dishes and restaurants!
+      </div>
+    </div>
+<div class="cart-panel">
+  <h2>🛒 Your Shopping Cart</h2>
+  <label class="delivery-label" for="deliveryAddress">Delivery address</label>
+  <textarea id="deliveryAddress" rows="2" placeholder="Flat / house number, street, area, city"></textarea>
+
+  <div id="cartItems">
+    Your cart is empty.
+  </div>
+
+  <div class="cart-total" id="cartTotal">
+    Total: ₹0
+  </div>
+  <button id="placeOrderBtn" class="add-cart-btn">
+  Place Order
+</button>
+</div>
+<div class="cart-panel">
+  <h2>📜 Your Order History</h2>
+  <div id="orderHistory">
+    No previous orders yet.
+  </div>
+</div>
+    
+
+  </section>
+
+</main>
+
+<footer>
+  Twiggy Genie © 2026 | Your Smart Food Assistant
+</footer>
+
+<script>
+const messages = document.getElementById("messages");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+// Personal food preferences
+const dietSelect = document.getElementById("diet");
+const allergyBoxes = document.getElementById("allergyBoxes");
+
+const accountStatus = document.getElementById("accountStatus");
+let authToken = localStorage.getItem("twiggyAuthToken") || "";
+let signedInUser = null;
+
+function setAccountStatus(message, isError = false) {
+  accountStatus.textContent = message;
+  accountStatus.style.color = isError ? "#b42318" : "#29965b";
+}
+function authHeaders() {
+  return authToken ? { "Authorization": `Bearer ${authToken}` } : {};
+}
+function showAccount(user) {
+  signedInUser = user;
+  document.getElementById("accountSignedOut").hidden = !!user;
+  document.getElementById("accountSignedIn").hidden = !user;
+  document.getElementById("accountGreeting").textContent = user ? `Signed in as ${user.name} (${user.email})` : "";
+  if (user && user.profile) {
+    dietSelect.value = user.profile.diet || "";
+    const selected = new Set(user.profile.allergens || []);
+    allergyBoxes.querySelectorAll("input").forEach(box => { box.checked = selected.has(box.value); });
+    document.getElementById("profileAddress").value = user.profile.address || "";
+    document.getElementById("profileCity").value = user.profile.city || "";
+    document.getElementById("profileBudget").value = user.profile.budget || "";
+  }
+}
+async function authenticate(endpoint) {
+  const name = document.getElementById("authName").value.trim();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  if (!email || !password || (endpoint === "register" && !name)) {
+    setAccountStatus(endpoint === "register" ? "Enter your name, email and password." : "Enter your email and password.", true);
+    return;
+  }
+  try {
+    const response = await fetch(`/api/auth/${endpoint}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Authentication failed.");
+    authToken = data.token;
+    localStorage.setItem("twiggyAuthToken", authToken);
+    showAccount(data.user);
+    setAccountStatus(endpoint === "register" ? "Account created successfully." : "Welcome back!");
+    document.getElementById("authPassword").value = "";
+  } catch (error) { setAccountStatus(error.message, true); }
+}
+async function saveUserProfile() {
+  if (!authToken) { setAccountStatus("Log in to save your food preferences.", true); return; }
+  try {
+    const response = await fetch("/api/auth/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify(getProfile())
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not save profile.");
+    showAccount(data.user);
+    setAccountStatus("Your food profile has been saved.");
+  } catch (error) { setAccountStatus(error.message, true); }
+}
+async function restoreSession() {
+  if (!authToken) return;
+  try {
+    const response = await fetch("/api/auth/me", { headers: authHeaders() });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Session expired.");
+    showAccount(data.user);
+    setAccountStatus("Your saved profile is loaded.");
+    const [cartResponse, ordersResponse] = await Promise.all([fetch("/api/cart", { headers: authHeaders() }), fetch("/api/orders", { headers: authHeaders() })]);
+    if (cartResponse.ok) { const savedCart = await cartResponse.json(); cart = (savedCart.items || []).map(item => ({ name: item.name, price: item.price, quantity: item.qty, dish_id: item.dish_id })); renderCart(); }
+    if (ordersResponse.ok) { const savedOrders = await ordersResponse.json(); orderHistory = savedOrders.orders || []; renderOrderHistory(); }
+  } catch (error) {
+    authToken = "";
+    localStorage.removeItem("twiggyAuthToken");
+    showAccount(null);
+    setAccountStatus("Please log in again.", true);
+  }
+}
+document.getElementById("registerBtn").addEventListener("click", () => authenticate("register"));
+document.getElementById("loginBtn").addEventListener("click", () => authenticate("login"));
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try { await fetch("/api/auth/logout", { method: "POST", headers: authHeaders() }); } catch (_) {}
+  authToken = "";
+  localStorage.removeItem("twiggyAuthToken");
+  showAccount(null);
+  setAccountStatus("You have logged out.");
+});
+
+// Get selected food preferences
+function getProfile() {
+  return {
+    diet: dietSelect.value,
+    allergens: [...allergyBoxes.querySelectorAll("input:checked")]
+      .map(box => box.value),
+    address: document.getElementById("profileAddress").value.trim(),
+    city: document.getElementById("profileCity").value.trim(),
+    budget: document.getElementById("profileBudget").value || null
+  };
+}
+document.getElementById("saveProfileBtn").addEventListener("click", saveUserProfile);
+restoreSession();
+// Shopping cart
+let cart = JSON.parse(localStorage.getItem("twiggyCart") || "[]");
+// Dish pagination
+let currentDishQuery = "";
+let currentDishPage = 1;
+let lastDishMessage = null;
+// Load previous orders
+
+let orderHistory = JSON.parse(
+  localStorage.getItem("twiggyOrders") || "[]"
+);
+
+// Display order history
+function renderOrderHistory() {
+  const historyDiv = document.getElementById("orderHistory");
+
+  historyDiv.replaceChildren();
+
+  if (orderHistory.length === 0) {
+    historyDiv.textContent = "No previous orders yet.";
+    return;
+  }
+
+  orderHistory.forEach((order, index) => {
+    const item = document.createElement("div");
+    item.className = "cart-item";
+    const itemNames = Array.isArray(order.items)
+      ? order.items.map(entry => `${entry.name || entry.dish_name || "Dish"} × ${entry.qty || entry.quantity || 1}`).join(", ")
+      : String(order.items || "");
+    const orderId = order.order_id || order.orderId || "Pending";
+    const status = order.status || "Saved";
+    const summary = document.createElement("span");
+    summary.textContent = `Order ${index + 1} | ${orderId} | ${itemNames} | Total: ₹${order.total} | ${status}`;
+    item.appendChild(summary);
+    if (orderId !== "Pending" && authToken) {
+      const trackButton = document.createElement("button"); trackButton.textContent = "Track";
+      trackButton.addEventListener("click", async () => {
+        const response = await fetch(`/api/orders/${orderId}`, { headers: authHeaders() });
+        const data = await response.json();
+        if (!response.ok) return alert(data.error || "Could not track order.");
+        addMessage(`🛠️ Tool: track_order\nOrder ${orderId} status: ${data.status}`, "bot");
+      });
+      const cancelButton = document.createElement("button"); cancelButton.textContent = "Cancel";
+      cancelButton.addEventListener("click", async () => {
+        if (!confirm(`Cancel order ${orderId}?`)) return;
+        const response = await fetch(`/api/orders/${orderId}/cancel`, { method: "POST", headers: authHeaders() });
+        const data = await response.json();
+        if (!response.ok) return alert(data.error || "Could not cancel order.");
+        addMessage(`🛠️ Tool: cancel_order\nOrder ${orderId} status: ${data.status}`, "bot");
+        const refreshed = await fetch("/api/orders", { headers: authHeaders() });
+        if (refreshed.ok) { orderHistory = (await refreshed.json()).orders || []; renderOrderHistory(); }
+      });
+      item.append(trackButton, cancelButton);
+    }
+    historyDiv.appendChild(item);
+  });
+}
+
+// Display saved orders and cart when page loads
+renderOrderHistory();
+renderCart();
+async function addToCart(name, price) {
+  if (!authToken) { alert("Please log in to add dishes to your personal cart."); return; }
+  try {
+    const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ message: `add ${name} to cart` }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not add this dish.");
+    const dishIdMatch = String(data.reply || "").match(/Dish ID: (D\d+)/);
+    const dishId = dishIdMatch ? dishIdMatch[1] : null;
+    const existingItem = cart.find(item => item.name === name && item.price === price);
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ name, price, quantity: 1, dish_id: dishId });
+  }
+
+    localStorage.setItem("twiggyCart", JSON.stringify(cart));
+    renderCart();
+    addMessage(data.reply || `${name} added to your cart.`, "bot");
+  } catch (error) { alert(error.message); }
+}
+
+function renderCart() {
+  localStorage.setItem("twiggyCart", JSON.stringify(cart));
+  const cartItems = document.getElementById("cartItems");
+  const cartTotal = document.getElementById("cartTotal");
+
+  cartItems.replaceChildren();
+
+  if (cart.length === 0) {
+    cartItems.textContent = "Your cart is empty.";
+  }
+
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("span");
+    details.textContent =
+      `${item.name} × ${item.quantity} — ₹${item.price * item.quantity}`;
+
+    const controls = document.createElement("div");
+    controls.className = "cart-controls";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.addEventListener("click", async () => {
+      item.quantity--;
+      if (item.quantity <= 0) cart.splice(index, 1);
+      if (item.dish_id && authToken) await fetch(`/api/cart/items/${item.dish_id}`, { method: "PUT", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ qty: Math.max(0, item.quantity) }) });
+      renderCart();
+    });
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.addEventListener("click", async () => {
+      item.quantity++;
+      if (item.dish_id && authToken) await fetch(`/api/cart/items/${item.dish_id}`, { method: "PUT", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ qty: item.quantity }) });
+      renderCart();
+    });
+
+    controls.append(minus, plus);
+    row.append(details, controls);
+    cartItems.appendChild(row);
+
+    total += item.price * item.quantity;
+  });
+
+  cartTotal.textContent = `Total: ₹${total}`;
+}
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+
+  const lines = text.split("\n")
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  const allDishLines = lines.filter(line =>
+  /^.+?\s-\s₹[\d,]+/i.test(line)
+);
+
+const dishLines = allDishLines.slice(0, 15);
+
+  if (type === "bot" && dishLines.length > 0) {
+    // Replace previous dish results when navigating pages
+if (lastDishMessage) {
+  lastDishMessage.remove();
+  lastDishMessage = null;
+}
+
+    // Preserve restaurant details and headings
+    const introLines = lines.filter(line =>
+  !allDishLines.includes(line)
+);
+
+    if (introLines.length > 0) {
+      const intro = document.createElement("p");
+      intro.textContent = introLines.join("\n");
+      message.appendChild(intro);
+    }
+
+    // Display menu items as cards
+    const grid = document.createElement("div");
+    grid.className = "dish-grid";
+
+    dishLines.forEach(line => {
+      const match = line.match(
+        /^(.+?)\s-\s₹([\d,]+)(.*)$/i
+      );
+
+      if (!match) return;
+
+      const name = match[1].trim();
+      const price = parseInt(
+        match[2].replace(/,/g, ""), 10
+      );
+      const extra = match[3].trim();
+
+const card = document.createElement("div");
+card.className = "dish-card";
+
+const title = document.createElement("h3");
+title.textContent = name;
+
+const priceText = document.createElement("p");
+priceText.textContent = `Price: ₹${price}`;
+
+const spiceMatch = extra.match(/Spice:\s*([^-\n]+)/i);
+const prepMatch = extra.match(/Prep:\s*([^-\n]+)/i);
+const ratingMatch = extra.match(/Rating:\s*([^-\n]+)/i);
+
+const spiceText = document.createElement("p");
+spiceText.textContent = spiceMatch
+  ? `🌶️ Spice: ${spiceMatch[1].trim()}`
+  : "🌶️ Spice: Not available";
+
+const prepText = document.createElement("p");
+prepText.textContent = prepMatch
+  ? `⏱️ Prep time: ${prepMatch[1].trim()}`
+  : "⏱️ Prep time: Not available";
+
+const ratingText = document.createElement("p");
+ratingText.textContent = ratingMatch
+  ? `⭐ Rating: ${ratingMatch[1].trim()}`
+  : "⭐ Rating: Not available";
+
+const button = document.createElement("button");
+button.className = "add-cart-btn";
+button.textContent = "Add to Cart";
+
+button.addEventListener("click", () => {
+  addToCart(name, price);
+});
+
+card.append(
+  title,
+  priceText,
+  spiceText,
+  prepText,
+  ratingText,
+  button
+);
+
+grid.appendChild(card);
+    });
+
+    message.appendChild(grid);
+    // Next Page and Previous Page buttons
+const pageInfo = text.match(/\bPage\s+(\d+)\s+of\s+(\d+)/i);
+console.log("CURRENT QUERY:", currentDishQuery);
+console.log("PAGE INFO:", pageInfo);
+if (pageInfo && !currentDishQuery) {
+  currentDishQuery = "Show veg food";
+}
+console.log("PAGINATION CHECK:", text, pageInfo);
+
+if (pageInfo) {
+  const page = Number(pageInfo[1]);
+  const totalPages = Number(pageInfo[2]);
+
+  const controls = document.createElement("div");
+  controls.className = "pagination-controls";
+
+  // Previous button
+  if (page > 1) {
+    const previousButton = document.createElement("button");
+    previousButton.textContent = "← Previous";
+
+    previousButton.addEventListener("click", () => {
+      quickMessage(`${currentDishQuery} page ${page - 1}`);
+    });
+
+    controls.appendChild(previousButton);
+  }
+
+  // Numbered page buttons
+  let startPage = Math.max(1, page - 2);
+  let endPage = Math.min(totalPages, startPage + 4);
+
+  startPage = Math.max(1, endPage - 4);
+
+  for (let pageNumber = startPage; pageNumber <= endPage; pageNumber++) {
+    const pageButton = document.createElement("button");
+
+    pageButton.textContent = pageNumber;
+    pageButton.className = "page-number";
+
+    if (pageNumber === page) {
+      pageButton.classList.add("active-page");
+      pageButton.disabled = true;
+    }
+
+    pageButton.addEventListener("click", () => {
+      quickMessage(`${currentDishQuery} page ${pageNumber}`);
+    });
+
+    controls.appendChild(pageButton);
+  }
+
+  // Next button
+  if (page < totalPages) {
+    const nextButton = document.createElement("button");
+    nextButton.textContent = "Next →";
+
+    nextButton.addEventListener("click", () => {
+      quickMessage(`${currentDishQuery} page ${page + 1}`);
+    });
+
+    controls.appendChild(nextButton);
+  }
+
+  message.appendChild(controls);
+}
+
+  } else {
+    message.textContent = text;
+  }
+
+  messages.appendChild(message);
+
+if (type === "bot" && dishLines.length > 0) {
+  lastDishMessage = message;
+}
+
+  messages.scrollIntoView({
+    behavior: "smooth",
+    block: "end"
+  });
+}
+function quickMessage(text) {
+  input.value = text;
+  form.requestSubmit();
+}
+
+function getReply(data) {
+  if (typeof data === "string") return data;
+
+  if (data.reply) return data.reply;
+  if (data.response) return data.response;
+  if (data.message) return data.message;
+  if (data.error) return data.error;
+
+  return JSON.stringify(data, null, 2);
+}
+// Authenticated preview-then-confirm checkout using the same ordering agent/MCP service.
+const placeOrderBtn = document.getElementById("placeOrderBtn");
+placeOrderBtn.addEventListener("click", async () => {
+  if (!authToken) { alert("Please log in before placing an order."); return; }
+  if (cart.length === 0) { alert("Your cart is empty! Please add dishes first."); return; }
+  const address = document.getElementById("deliveryAddress").value.trim();
+  if (!address) { alert("Please enter your delivery address."); document.getElementById("deliveryAddress").focus(); return; }
+  try {
+    await fetch("/api/auth/profile", { method: "PUT", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ ...getProfile(), address }) });
+    const previewResponse = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ message: "preview my cart" }) });
+    const previewData = await previewResponse.json();
+    if (!previewResponse.ok) throw new Error(previewData.error || "Could not preview order.");
+    addMessage(previewData.reply, "bot");
+    if (!confirm("Review the order preview in chat. Place this order?")) return;
+    let confirmResponse = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ message: "yes" }) });
+    let confirmData = await confirmResponse.json();
+    if (!confirmResponse.ok) throw new Error(confirmData.error || "Could not confirm order.");
+    addMessage(confirmData.reply, "bot");
+    if (/above ₹2,000/i.test(confirmData.reply)) {
+      if (!confirm("This order is above ₹2,000. Confirm the higher-value order one more time?")) return;
+      confirmResponse = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ message: "yes confirm high value" }) });
+      confirmData = await confirmResponse.json();
+      if (!confirmResponse.ok) throw new Error(confirmData.error || "Could not confirm high-value order.");
+      addMessage(confirmData.reply, "bot");
+    }
+    cart = []; localStorage.removeItem("twiggyCart"); renderCart();
+    const historyResponse = await fetch("/api/orders", { headers: authHeaders() });
+    if (historyResponse.ok) { const historyData = await historyResponse.json(); orderHistory = historyData.orders || []; renderOrderHistory(); }
+  } catch (error) { alert("Order failed: " + error.message); }
+});
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const text = input.value.trim();
+  // Handle dish pagination
+const requestedPage = text.match(/\bpage\s*(\d+)\b/i);
+
+if (requestedPage) {
+  currentDishPage = Number(requestedPage[1]);
+} else {
+  currentDishQuery = text;
+  currentDishPage = 1;
+}
+  if (!text || sendButton.disabled) return;
+
+  addMessage(text, "user");
+  input.value = "";
+  sendButton.disabled = true;
+  sendButton.textContent = "Wait...";
+
+  try {
+    const needsLocation =
+  /\b(nearby|near me|nearest|closest)\b/i.test(text);
+
+const location = needsLocation
+  ? await new Promise(resolve => {
+      if (!navigator.geolocation) {
+        resolve(null);
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        position => resolve({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude
+        }),
+        () => resolve(null),
+        { timeout: 10000 }
+      );
+    })
+  : null;
+    const response = await fetch("/api/chat/stream", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json", ...authHeaders()
+      },
+      body: JSON.stringify({
+    message: text,
+    location: location,
+    profile: getProfile()
+})
+    });
+
+    if (!response.ok) { const errorData = await response.json(); throw new Error(errorData.error || "Unable to process your request."); }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let streamText = "";
+    let eventBuffer = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      eventBuffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+      const lines = eventBuffer.split("\n");
+      eventBuffer = lines.pop() || "";
+      for (const line of lines) if (line.startsWith("data: ") && line !== "data: [DONE]") { try { streamText += JSON.parse(line.slice(6)).chunk || ""; } catch (_) {} }
+      if (done) break;
+    }
+    addMessage(streamText || "Sorry, I could not create a response.", "bot");
+    
+
+  } catch (error) {
+    addMessage(
+      "Sorry, something went wrong: " + error.message,
+      "bot"
+    );
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Send ➤";
+    input.focus();
+  }
+});
+</script>
+
+</body>
+</html>

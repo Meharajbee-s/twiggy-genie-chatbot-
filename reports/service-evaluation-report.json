@@ -1,0 +1,153 @@
+{
+  "generated_at": "2026-12-26T22:16:43.039Z",
+  "total_intents": 28,
+  "passed": 28,
+  "failed": 0,
+  "task_success_rate": "100.0%",
+  "constraint_violations": 0,
+  "average_tool_calls_per_intent": 0.46,
+  "average_latency_ms": 3.61,
+  "estimated_cost_usd": 0,
+  "results": [
+    {
+      "name": "01 dataset contains 3,000 dishes",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "02 dataset contains 120 restaurants",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "03 restaurant search returns records",
+      "pass": true,
+      "ms": 19
+    },
+    {
+      "name": "04 city filter works",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "05 cuisine filter works",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "name": "06 rating filter works",
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "name": "07 vegetarian restaurant filter respects safe menu",
+      "pass": true,
+      "ms": 21
+    },
+    {
+      "name": "08 price filter works",
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "name": "09 ETA filter returns bounded estimates",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "name": "10 closed restaurants excluded when requested",
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "name": "11 menu lookup returns matching restaurant",
+      "pass": true,
+      "ms": 1
+    },
+    {
+      "name": "12 Jain menu contains only Jain-friendly veg dishes",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "13 allergen menu blocks peanut dishes",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "14 non-veg dish rejected for vegetarian profile",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "15 allergen dish rejected at add-to-cart",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "16 closed restaurant cannot accept cart item",
+      "pass": true,
+      "ms": 1
+    },
+    {
+      "name": "17 invalid quantity rejected",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "18 safe item adds to personal cart",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "19 cart total is calculated",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "20 preview creates confirmation ID",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "21 place order requires valid preview",
+      "pass": true,
+      "ms": 1
+    },
+    {
+      "name": "22 changed cart invalidates preview",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "23 orders above ₹2,000 require second confirmation",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "24 confirmed order is created and tracked by owner",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "name": "25 another user cannot track order",
+      "pass": true,
+      "ms": 1
+    },
+    {
+      "name": "26 owner can cancel a newly placed order",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "27 order history is scoped to user",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "28 restaurant ETA includes prep-time baseline",
+      "pass": true,
+      "ms": 0
+    }
+  ]
+}

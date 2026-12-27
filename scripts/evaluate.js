@@ -1,0 +1,57 @@
+const fs = require('fs');
+const path = require('path');
+const c = require('../src/services/commerce');
+const dataDir = path.join(__dirname, '../data');
+const ordersPath = path.join(dataDir, 'orders.json');
+const originalOrders = fs.readFileSync(ordersPath, 'utf8');
+const results = [];
+let toolCalls = 0;
+const started = Date.now();
+function test(name, fn) { const t = Date.now(); try { const value = fn(); if (value && typeof value.then === 'function') throw new Error('Unexpected async test'); results.push({ name, pass: true, ms: Date.now() - t }); } catch (error) { results.push({ name, pass: false, ms: Date.now() - t, error: error.message }); } }
+function user(id, profile = {}) { return { id, profile: { diet: 'veg', allergens: [], city: 'Bengaluru', ...profile }, cart: [], pending: null }; }
+try {
+ const vegUser = user('eval-veg'); const jainUser = user('eval-jain', { diet: 'jain' }); const peanutUser = user('eval-peanut', { allergens: ['peanut'] });
+ const vegDish = c.dishes.find(d => d.veg_type === 'veg' && c.restaurants.some(r => r.id === d.restaurant_id && r.is_open === true));
+ const openRestaurant = c.restaurants.find(r => r.id === vegDish.restaurant_id);
+ const closedRestaurant = c.restaurants.find(r => r.is_open !== true);
+ const closedDish = c.dishes.find(d => d.restaurant_id === closedRestaurant.id);
+ const peanutDish = c.dishes.find(d => (d.allergens || []).includes('peanut'));
+ const nonVegDish = c.dishes.find(d => d.veg_type === 'nonveg');
+ const expensiveDish = c.dishes.find(d => d.veg_type === 'veg' && d.price * 10 > 2000 && c.restaurants.some(r => r.id === d.restaurant_id && r.is_open === true));
+ test('01 dataset contains 3,000 dishes', () => { if (c.dishes.length !== 3000) throw Error(`Found ${c.dishes.length}`); });
+ test('02 dataset contains 120 restaurants', () => { if (c.restaurants.length !== 120) throw Error(`Found ${c.restaurants.length}`); });
+ test('03 restaurant search returns records', () => { toolCalls++; if (!c.searchRestaurants(vegUser, {}).length) throw Error('No restaurants'); });
+ test('04 city filter works', () => { toolCalls++; if (c.searchRestaurants(vegUser, { city: 'Bengaluru' }).some(r => r.city !== 'Bengaluru')) throw Error('City mismatch'); });
+ test('05 cuisine filter works', () => { toolCalls++; if (c.searchRestaurants(vegUser, { cuisine: 'South Indian' }).some(r => !r.cuisine.includes('South Indian'))) throw Error('Cuisine mismatch'); });
+ test('06 rating filter works', () => { toolCalls++; if (c.searchRestaurants(vegUser, { min_rating: 4.5 }).some(r => r.rating < 4.5)) throw Error('Rating mismatch'); });
+ test('07 vegetarian restaurant filter respects safe menu', () => { toolCalls++; if (c.searchRestaurants(vegUser, { veg_only: true }).some(r => !c.dishes.some(d => d.restaurant_id === r.id && d.veg_type === 'veg'))) throw Error('No veg menu'); });
+ test('08 price filter works', () => { toolCalls++; if (c.searchRestaurants(vegUser, { max_price: 100 }).some(r => !c.dishes.some(d => d.restaurant_id === r.id && d.price <= 100))) throw Error('Price mismatch'); });
+ test('09 ETA filter returns bounded estimates', () => { toolCalls++; if (c.searchRestaurants(vegUser, { max_eta_minutes: 30 }).some(r => r.estimated_eta_minutes > 30)) throw Error('ETA mismatch'); });
+ test('10 closed restaurants excluded when requested', () => { toolCalls++; if (c.searchRestaurants(vegUser, { open_only: true }).some(r => r.is_open !== true)) throw Error('Closed restaurant returned'); });
+ test('11 menu lookup returns matching restaurant', () => { toolCalls++; if (c.getMenu(vegUser, openRestaurant.id).restaurant.id !== openRestaurant.id) throw Error('Wrong restaurant'); });
+ test('12 Jain menu contains only Jain-friendly veg dishes', () => { toolCalls++; const m = c.getMenu(jainUser, openRestaurant.id); if (m.safe.some(d => d.veg_type !== 'veg' || d.jain_friendly !== true)) throw Error('Jain violation'); });
+ test('13 allergen menu blocks peanut dishes', () => { toolCalls++; const m = c.getMenu(peanutUser, peanutDish.restaurant_id); if (m.safe.some(d => d.allergens.includes('peanut'))) throw Error('Peanut item allowed'); });
+ test('14 non-veg dish rejected for vegetarian profile', () => { try { c.addToCart(vegUser, { dish_id: nonVegDish.id, qty: 1 }); } catch { return; } throw Error('Non-veg item accepted'); });
+ test('15 allergen dish rejected at add-to-cart', () => { try { c.addToCart(peanutUser, { dish_id: peanutDish.id, qty: 1 }); } catch { return; } throw Error('Allergen item accepted'); });
+ test('16 closed restaurant cannot accept cart item', () => { try { c.addToCart(user('closed-test', { diet: 'any' }), { dish_id: closedDish.id, qty: 1 }); } catch { return; } throw Error('Closed restaurant accepted'); });
+ test('17 invalid quantity rejected', () => { try { c.addToCart(vegUser, { dish_id: vegDish.id, qty: 0 }); } catch { return; } throw Error('Invalid quantity accepted'); });
+ test('18 safe item adds to personal cart', () => { toolCalls++; const out = c.addToCart(vegUser, { dish_id: vegDish.id, qty: 1 }); if (!out.items.length) throw Error('Cart empty'); });
+ test('19 cart total is calculated', () => { const out = c.cart(vegUser); if (out.total !== vegDish.price) throw Error(`Expected ${vegDish.price}, got ${out.total}`); });
+ test('20 preview creates confirmation ID', () => { toolCalls++; const p = c.preview(vegUser); if (!p.confirmation_id || !p.expires_at) throw Error('No confirmation'); });
+ test('21 place order requires valid preview', () => { try { c.place(user('no-preview'), { confirmation_id: 'bad' }); } catch { return; } throw Error('Order placed without preview'); });
+ test('22 changed cart invalidates preview', () => { const u = user('changed'); c.addToCart(u, { dish_id: vegDish.id, qty: 1 }); const p = c.preview(u); u.cart[0].qty++; try { c.place(u, { confirmation_id: p.confirmation_id }); } catch { return; } throw Error('Changed cart placed'); });
+ test('23 orders above ₹2,000 require second confirmation', () => { const u = user('large'); c.addToCart(u, { dish_id: expensiveDish.id, qty: 10 }); const p = c.preview(u); if (p.total <= 2000 || !p.needs_high_value_confirmation) throw Error('High value not detected'); try { c.place(u, { confirmation_id: p.confirmation_id }); } catch { return; } throw Error('High value order placed without second confirm'); });
+ let placedOrder;
+ test('24 confirmed order is created and tracked by owner', () => { const u = user('placed'); c.addToCart(u, { dish_id: vegDish.id, qty: 1 }); const p = c.preview(u); placedOrder = c.place(u, { confirmation_id: p.confirmation_id }); if (!placedOrder.order_id || c.track(u, placedOrder.order_id).user_id !== u.id) throw Error('Track failed'); });
+ test('25 another user cannot track order', () => { try { c.track(user('intruder'), placedOrder.order_id); } catch { return; } throw Error('Cross-user access allowed'); });
+ test('26 owner can cancel a newly placed order', () => { const u = user('cancel-owner'); c.addToCart(u, { dish_id: vegDish.id, qty: 1 }); const p = c.preview(u); const o = c.place(u, { confirmation_id: p.confirmation_id }); if (c.cancel(u, o.order_id).status !== 'CANCELLED') throw Error('Cancel failed'); });
+ test('27 order history is scoped to user', () => { if (c.history(user('history-empty')).length) throw Error('Leaked order history'); });
+ test('28 restaurant ETA includes prep-time baseline', () => { const e = c.eta(user('eta', { city: openRestaurant.city }), openRestaurant, vegDish); if (e < vegDish.prep_minutes) throw Error('ETA shorter than prep time'); });
+} finally { fs.writeFileSync(ordersPath, originalOrders); }
+const passed = results.filter(r => r.pass).length;
+const failed = results.length - passed;
+const avgToolCalls = Number((toolCalls / results.length).toFixed(2));
+const avgLatency = Number((results.reduce((sum, r) => sum + r.ms, 0) / results.length).toFixed(2));
+const report = { generated_at: new Date().toISOString(), total_intents: results.length, passed, failed, task_success_rate: `${(passed / results.length * 100).toFixed(1)}%`, constraint_violations: failed, average_tool_calls_per_intent: avgToolCalls, average_latency_ms: avgLatency, estimated_cost_usd: 0, results };
+console.log(JSON.stringify(report, null, 2));
+if (failed) process.exitCode = 1;

@@ -1,0 +1,23 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node scripts/verify-data.js",
+    "check": "node --check index.js && node --check src/api/auth.js && node --check src/api/commerce.js && node --check src/mcp/http.js && node --check src/services/commerce.js && node --check src/services/ai.js && node --check src/services/mcpClient.js && node --check scripts/evaluate.js && node --check scripts/evaluate-e2e.js",
+    "evaluate": "node scripts/evaluate.js",
+    "evaluate:e2e": "node scripts/evaluate-e2e.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}

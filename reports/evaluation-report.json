@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-26T22:16:34.357Z",
+  "evaluation_type": "HTTP + Streamable HTTP MCP end-to-end",
+  "total_intents": 34,
+  "passed": 34,
+  "failed": 0,
+  "task_success_rate": "100.0%",
+  "constraint_violations": 0,
+  "average_tool_calls_per_intent": 0.35,
+  "average_latency_ms": 16.65,
+  "total_latency_ms": 1219,
+  "estimated_cost_usd": 0,
+  "results": [
+    {
+      "name": "01 evaluation token contract returns bearer token",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "name": "02 authenticated profile endpoint resolves user",
+      "pass": true,
+      "ms": 7
+    },
+    {
+      "name": "03 profile update saves diet/allergens/address/city/budget",
+      "pass": true,
+      "ms": 5
+    },
+    {
+      "name": "04 restaurant search returns results",
+      "pass": true,
+      "ms": 18
+    },
+    {
+      "name": "05 cuisine filter returns matching restaurants",
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "name": "06 rating filter works",
+      "pass": true,
+      "ms": 12
+    },
+    {
+      "name": "07 closed restaurants excluded when open_only is set",
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "name": "08 delivery ETA filter returns bounded estimates",
+      "pass": true,
+      "ms": 25
+    },
+    {
+      "name": "09 price filter returns restaurants with matching menu items",
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "name": "10 safe menu lookup returns restaurant and menu",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "11 safe dish can be added to user's cart",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "12 cart view shows the added dish",
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "name": "13 preview creates a confirmation ID",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "14 invalid confirmation ID cannot place order",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "15 valid preview confirmation places order",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "name": "16 order tracking returns current stage",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "name": "17 order history is user scoped",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "name": "18 another user cannot track this order",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "19 eligible order can be cancelled",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "name": "20 profile allergen blocks unsafe dish at cart",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "name": "21 vegetarian profile blocks non-veg dish",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "name": "22 closed restaurant cannot accept order item",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "name": "23 high-value preview flags extra confirmation",
+      "pass": true,
+      "ms": 10
+    },
+    {
+      "name": "24 high-value order rejects missing second confirmation",
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "name": "25 high-value order accepts explicit second confirmation",
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "name": "26 natural-language agent adds named dish",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "name": "27 multi-turn make-it-two updates the existing cart quantity",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "name": "28 unclear dish swap asks one clarifying question",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "name": "29 natural-language agent previews and waits for yes",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "name": "30 natural-language yes confirms order",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "name": "31 streaming chat returns SSE chunks",
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "name": "32 MCP SDK discovers all eight commerce tools",
+      "pass": true,
+      "ms": 253
+    },
+    {
+      "name": "33 MCP SDK invokes restaurant search tool",
+      "pass": true,
+      "ms": 69
+    },
+    {
+      "name": "34 MCP endpoint rejects missing bearer token",
+      "pass": true,
+      "ms": 6
+    }
+  ]
+}
